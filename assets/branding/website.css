@@ -1,29 +1,20 @@
-/* Approved JT orbit-and-sparkle identity. Edit this canonical file, then rebuild. */
+/* Self-hosted type and the Post Studio illustration palette. */
 @font-face{font-family:'Barlow Condensed';src:url('./barlow-condensed.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:Manrope;src:url('./manrope.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
-:root{--brand-green:#00df82;--brand-black:#000;--brand-white:#fff;--green:var(--brand-green);--navy:#111512;--ink:#111512;--muted:#526058;--surface:#f4f6f2;--paper:#f4f6f2;--font:Manrope,Arial,sans-serif;--heading:'Barlow Condensed',Arial,sans-serif;--blue:#007d49;--blue-dark:#00663c;--teal:#007d49}
-h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
-.brand picture{display:block}
-.brand-lockup{display:block;width:300px;height:auto;object-fit:contain;object-position:left center}
-.footer .brand-lockup{width:320px;max-width:100%}
-.site-header,.page-home .site-header.is-scrolled,.site-header:has(.mobile-nav.open),.footer{background-color:#111512}
-.page-home .site-header:not(.is-scrolled):not(:has(.mobile-nav.open)){background-color:transparent}
-.button:not(.secondary):not(.white){background:var(--brand-green);border-color:var(--brand-green);color:#000}
-.button:not(.secondary):not(.white):hover{background:#65cc83;border-color:#65cc83;color:#000}
-:focus-visible{outline-color:#007d49}
-.site-header :focus-visible,.footer :focus-visible{outline-color:var(--brand-green)}
-::selection{background:var(--brand-green);color:#000}
-@media(max-width:960px){.site-header .brand-lockup{width:280px}}
-@media(max-width:760px){.site-header .brand-lockup{width:190px}.site-header .menu-button{width:44px;height:44px}}
-@media(max-width:360px){.site-header .brand-lockup{width:176px}}
-.page-home .hero-copy h1{font-family:var(--heading);font-weight:600;letter-spacing:-.02em}
-.page-home .hero-copy h1{color:var(--brand-green)}.page-home .hero-copy h1 span{color:#fff}
-.site-header .desktop-nav a:hover,.site-header .desktop-nav a[aria-current=page]{color:var(--brand-green)}
-@media(min-width:961px) and (max-width:1200px){.site-header .header-cta{display:none}.site-header .brand-lockup{width:280px}.site-header .desktop-nav{justify-content:flex-end;gap:20px}}
-
-/* Compact mobile navigation, retaining generous touch targets. */
-@media(max-width:760px){.site-header .mobile-nav a:not(.button){font-size:17px}}
-
 @font-face{font-family:'Barlow Condensed';src:url('./barlow-condensed-latin.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
-
 @font-face{font-family:'Manrope';src:url('./manrope-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD}
+:root {
+  --font: Manrope, Arial, sans-serif;
+  --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ink: #172d26;
+  --leaf: #006745;
+  --paper: #fcf7ea;
+  --mint: #dcf1dc;
+  --grass: #bbe6be;
+  --sun: #ffd575;
+  --muted: #425950;
+  --line: #c7d3c3;
+  --white: #fffef8;
+  --brand-green: #00df82;
+}
+::selection { background: var(--sun); color: var(--ink); }

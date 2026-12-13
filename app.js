@@ -1,15 +1,67 @@
-const menuButton=document.querySelector('.menu-button');
-const mobileNav=document.querySelector('.mobile-nav');
-function closeMenu(){mobileNav?.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Open navigation');}
-menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');mobileNav.classList.toggle('open',open);});
-mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();}});
-window.addEventListener('resize',()=>{if(window.innerWidth>600)closeMenu();});
+// Keep the mobile flyout in sync with its toggle and the desktop breakpoint.
+const menuButton = document.querySelector('.menu-button');
+const mobileNav = document.querySelector('.mobile-nav');
+const siteHeader = document.querySelector('.site-header');
 
-const tabs=[...document.querySelectorAll('.solution-tab')];
-function activateTab(tab,focus=false){tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});if(focus)tab.focus();}
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{activateTab(tab);history.replaceState(null,'','#'+tab.dataset.solution);});tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;if(e.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;if(e.key==='Home')next=0;if(e.key==='End')next=tabs.length-1;if(next!==undefined){e.preventDefault();activateTab(tabs[next],true);history.replaceState(null,'','#'+tabs[next].dataset.solution);}});});
-if(tabs.length){const requested=tabs.find(t=>'#'+t.dataset.solution===location.hash);if(requested)activateTab(requested);}
+function setMenu(open) {
+  mobileNav.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+menuButton.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
+mobileNav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus({preventScroll: true});
+  }
+});
+function dismissMenu(event) {
+  if (mobileNav.classList.contains('open') && !siteHeader.contains(event.target)) setMenu(false);
+}
+document.addEventListener('click', dismissMenu);
+document.addEventListener('focusin', dismissMenu);
+matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false));
+
+const tabs = [...document.querySelectorAll('.solution-tab')];
+function activateTab(tab, focus = false) {
+  tabs.forEach(item => {
+    const active = item === tab;
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+  });
+  if (focus) tab.focus();
+  history.replaceState(null, '', '#' + tab.dataset.solution);
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = {
+      ArrowRight: (i + 1) % tabs.length,
+      ArrowLeft: (i + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (typeof next === 'number') {
+      event.preventDefault();
+      activateTab(tabs[next], true);
+    }
+  });
+});
+function openLinkedSolution() {
+  const tab = tabs.find(item => '#' + item.dataset.solution === location.hash);
+  if (!tab) return;
+  activateTab(tab);
+  tab.parentElement.scrollIntoView({behavior: 'instant', block: 'start'});
+}
+if (tabs.length) {
+  openLinkedSolution();
+  window.addEventListener('hashchange', openLinkedSolution);
+}
+
 const productSearch=document.querySelector('#product-search');const productFilter=document.querySelector('#product-filter');
 function filterProducts(){const query=(productSearch?.value||'').trim().toLowerCase();const status=productFilter?.value||'all';let count=0;document.querySelectorAll('[data-product]').forEach(row=>{const matches=row.textContent.toLowerCase().includes(query)&&(status==='all'||row.dataset.status===status);row.hidden=!matches;if(matches)count++;});const countNode=document.querySelector('#product-count');if(countNode)countNode.textContent=count+' of 4 sample products';const empty=document.querySelector('#product-empty');if(empty)empty.hidden=count!==0;}
 productSearch?.addEventListener('input',filterProducts);productFilter?.addEventListener('change',filterProducts);

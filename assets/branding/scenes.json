@@ -1,0 +1,19 @@
+{
+  "home": {"headline": ["Less copying.", "More shipping."], "art": ["handoff", "parcel", "guide"]},
+  "services": {"headline": ["Custom apps.", "Connected systems."], "art": ["reveal", "keyboard", "guide"]},
+  "services/custom-apps": {"headline": ["Custom web", "applications"], "art": ["think", "keyboard", "perch"]},
+  "services/ecommerce": {"headline": ["Ecommerce", "operations"], "art": ["handoff", "parcel", "guide"]},
+  "services/integrations": {"headline": ["Integrations", "& automation"], "art": ["point", "duplicate", "walk"]},
+  "services/migration": {"headline": ["Data", "migration"], "art": ["inspect", "checklist", "peek"]},
+  "services/zoho": {"headline": ["Zoho business", "systems"], "art": ["write", "alarm", "perch"]},
+  "services/web-mobile": {"headline": ["Websites &", "mobile apps"], "art": ["welcome", "keyboard", "walk"]},
+  "work": {"headline": ["Projects", "and demos"], "art": ["inspect", "variant", "peek"]},
+  "work/ur-pim": {"headline": ["Urban Road", "PIM app"], "art": ["think", "variant", "perch"]},
+  "work/inventory-management": {"headline": ["Inventory", "management"], "art": ["inspect", "label", "peek"]},
+  "work/order-automation": {"headline": ["From checkout", "to delivery."], "art": ["reveal", "parcel", "guide"]},
+  "work/zoho-business-automation": {"headline": ["Zoho workflow", "demo"], "art": ["approve", "checklist", "walk"]},
+  "solutions": {"headline": ["Try a", "workflow"], "art": ["think", "parcel", "perch"]},
+  "about": {"headline": ["About", "JuverTech"], "art": ["welcome", "tube", "walk"]},
+  "contact": {"headline": ["Let’s talk about", "your project."], "art": ["handoff", "envelope", "guide"]},
+  "privacy": {"headline": ["Privacy", "policy"], "art": ["approve", "envelope", "walk"]}
+}

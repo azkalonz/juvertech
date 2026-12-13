@@ -14,7 +14,7 @@ The approved mark combines the leaning JT monogram, tapered orbital sweeps and a
 | Black | `#000000` | J, outer sweeps and “Juver” on light backgrounds; print artwork |
 | White | `#FFFFFF` | J, outer sweeps and “Juver” on dark backgrounds; reversed print artwork |
 
-Use flat, solid fills. No gradients, bevels, glow or texture inside the logo. The primary website signature is green and white on a dark background. Use the all-black lockup on white for maximum small-text contrast. The two-tone light version is available for large display artwork; green is not suitable for small text on white.
+Use flat, solid fills. No gradients, bevels, glow or texture inside the logo. The website uses the compact black logo on cream and the full white logo on deep green. Use the all-black lockup on white for maximum small-text contrast. The two-tone light version is available for large display artwork; green is not suitable for small text on white.
 
 RGB values specify screen artwork. Ask the printer to match Studio green to an approved physical ink or thread swatch; printed color may differ from the screen. Supply the SVG master for production and approve a physical proof.
 
@@ -33,13 +33,15 @@ All SVG lettering is outlined, so the logo requires no installed fonts. Do not r
 
 Each format has green, black, white, two-tone-dark and two-tone-light masters: **30 editable SVGs and 30 transparent PNGs**. PNG logos have a 3,000 px long edge. SVGs remain sharp at any output size. The portrait logo PNGs are 2400 × 3000 px; social exports use the exact dimensions below.
 
-Keep empty space around the artwork at least equal to the thickness of the T crossbar. The outer canvas margin is part of the placement: avoid placing text or graphics against the orbit or sparkle. Prefer the supplied square social avatar for a circular profile crop. The favicon uses a dedicated, bold JT on a black rounded tile. Its larger strokes and open gap remain clear at 16 × 16 px. The fine orbital sweeps and sparkle are omitted only in this small browser icon; all full-size logo masters retain them.
+Keep empty space around the artwork at least equal to the thickness of the T crossbar. The outer canvas margin is part of the placement: avoid placing text or graphics against the orbit or sparkle. Prefer the supplied square social avatar for a circular profile crop. The favicon features Cappy with Duck perched on his head. The mint background and both characters come directly from the supplied square avatar.
 
 ## Typography and website
 
-The logo uses a custom outlined geometric wordmark. Supporting logo lettering and social artwork use Manrope. The existing website keeps Barlow Condensed SemiBold for editorial headings and Manrope for navigation and body copy; these are supporting fonts, not replacements for the logo. Both fonts and their SIL Open Font Licenses are included.
+The custom JuverTech wordmark is outlined. The website and social illustrations pair Barlow Condensed SemiBold headings with Manrope body copy. The kit includes both fonts and their SIL Open Font Licenses.
 
-The shared website header and footer use `logo-dark.svg`. Mobile headers use `logo-compact-dark.svg`. `favicon.svg` is the editable small-size icon master, with reviewed 16, 32 and 48 px PNG exports and a multi-resolution `favicon.ico` fallback. Re-export those PNGs after changing the SVG; the builder packages them into the ICO. The canonical `website.css` applies the identity's green to calls to action and uses dark neutral surfaces. Both lines of the homepage slogan are white; the description reads “Custom apps and connected systems. Built around your business.” across two lines. Dark green `#007D49` is a functional link/focus shade on light surfaces, not an additional logo ink. Existing cinematic lighting and client-interface colors are separate from logo artwork. Production builds keep the Studio atmosphere, ignore saved preview color choices and exclude the floating theme toolbar and its stylesheet. The toolbar is available only in Vite development mode.
+The header uses `logo-compact-light.svg` and the footer uses `logo-white.svg`. The page palette uses cream `#FCF7EA`, ink `#172D26`, leaf `#006745`, mint `#DCF1DC` and grass `#BBE6BE`. The home page pairs “Less copying. More shipping.” with Cappy and Duck at the conveyor. The original film retains its Studio lighting.
+
+The website exports browser and home screen icons from `branding/sources/cappy-and-duck.png`. The browser SVG embeds a 96 px PNG. The 16, 32 and 48 px versions form the multi-resolution ICO. The Apple icon is 180 px. The web manifest uses 192 and 512 px icons.
 
 ## Social artwork
 
@@ -51,7 +53,7 @@ The shared website header and footer use `logo-dark.svg`. Mobile headers use `lo
 | Portrait service post | 1080 × 1350 |
 | Vertical story | 1080 × 1920 |
 
-Each sample includes an editable SVG and PNG. Copy covers custom apps, websites, ecommerce, cloud migration and connected workflows for Cebu businesses. **09564118702** is the owner-supplied contact number. Keep key text away from story UI overlays and check the actual platform crop before posting.
+Each sample includes a self-contained SVG and a PNG. The artwork uses the JT identity with Cappy and Duck from JuverTech Post Studio. Check the platform crop before posting. Website links use their own 1200 × 630 PNG previews for each page.
 
 ## Merchandise
 
@@ -70,6 +72,6 @@ python3 generate.py
 python3 tests/check_site.py
 ```
 
-The generator runs `branding/build.py`, refreshes the stable website aliases and favicon, rebuilds `juvertech-brand-kit.zip`, and copies the web assets to `dist/assets/branding/`. Do not edit the generated copies. `python3 branding/build.py` rebuilds only the kit, using Python's standard library. PNGs are saved exports: if artwork changes, re-export the corresponding PNGs from the edited SVGs at their documented sizes before packaging.
+The generator runs `branding/build.py`, refreshes the stable website aliases and favicon, rebuilds `juvertech-brand-kit.zip`, and copies the web assets to `dist/assets/branding/`. Do not edit the generated copies. `python3 branding/build.py` rebuilds only the kit, using Python's standard library. To refresh social cards and icons, run `node scripts/export-site-art.cjs` in the website repository with Playwright and Chromium available, then run `npm run build` to package the exports.
 
 The ZIP includes all logo and social masters/exports, the brand overview, merchandise mockup, guides, font files and licenses, metadata and the packaging script. The repository also contains a self-contained browser gallery at `branding/gallery.html`, published by the local build at **`/assets/branding/gallery.html`**. It needs no third-party font service or image-generation API to display the approved assets. Keep both canonical `branding/` and generated website files in Git so the identity survives future checkouts.
