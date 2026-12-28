@@ -14,27 +14,6 @@ function chatDismissed() {
   }
 }
 
-// Keep the invitation clear of the visible home-page controls. Only shift it
-// if it can fit in the gap above them, and never move a manually opened panel.
-function placeInvite() {
-  chatWidget.style.removeProperty('translate');
-  if (!chatWidget.classList.contains('chat-invite')) return;
-  const box = chatWidget.getBoundingClientRect();
-  const avoid = [...document.querySelectorAll('main .btn, .key-invite, .promo-band h2, main .simple, #request :is(input,select,textarea)')]
-    .map(el => el.getBoundingClientRect())
-    .filter(rect => rect.width && rect.right > box.left && rect.left < box.right)
-    .sort((a,b) => b.top - a.top);
-  let shift = 0;
-  for (const rect of avoid) {
-    if (box.bottom - shift > rect.top && box.top - shift < rect.bottom) {
-      shift = box.bottom - rect.top + 6;
-    }
-  }
-  if (shift > 0 && shift <= 138 && box.top - shift > 90) {
-    chatWidget.style.translate = '0 -' + shift + 'px';
-  }
-}
-
 function setChatOpen(open, manual = false) {
   clearTimeout(chatTimer);
   const restoreFocus = !open && chatPanel.contains(document.activeElement);
@@ -42,7 +21,6 @@ function setChatOpen(open, manual = false) {
   chatPanel.hidden = !open;
   chatToggle.setAttribute('aria-expanded', String(open));
   chatToggle.setAttribute('aria-label', open ? 'Minimize Messenger chat panel' : 'Chat with JuverTech on Messenger');
-  placeInvite();
   if (open && manual) chatPanel.querySelector('a').focus({ preventScroll: true });
   if (restoreFocus) chatToggle.focus({ preventScroll: true });
 }
@@ -63,22 +41,18 @@ document.addEventListener('focusin', event => {
     setChatOpen(false);
   }
 });
-// Keep the home illustration, menus and form usable behind the floating panel.
-document.addEventListener('pointerdown', event => {
+// A swipe also starts with pointerdown. Only dismiss on an actual outside click or tap.
+document.addEventListener('click', event => {
   if (!chatWidget.contains(event.target) && !chatPanel.hidden) setChatOpen(false);
 });
-function tuckInvite() {
-  if (chatWidget.classList.contains('chat-invite') && !chatWidget.contains(document.activeElement)) setChatOpen(false);
-}
-window.addEventListener('scroll', tuckInvite, { passive: true });
-window.addEventListener('resize', placeInvite);
 
 // Respect a dismissal made on another page when restoring a cached document.
 window.addEventListener('pageshow', event => {
   if (event.persisted && chatDismissed()) setChatOpen(false);
 });
 chatWidget.hidden = false;
-if (!chatDismissed()) {
+// Keep the project inquiry prompt out of the way of email applications.
+if (!chatDismissed() && !document.querySelector('main .jt-careers')) {
   chatTimer = setTimeout(() => {
     // A visitor may be filling out a form or have dismissed chat in another tab.
     if (!chatDismissed() && !document.querySelector('#request:focus-within, input:focus, textarea:focus, select:focus, #nav.open, .jt-home.inspecting')) {
