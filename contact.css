@@ -1,0 +1,14 @@
+.jt-contact > * {min-width:0}
+#request :is(input,textarea,select,button,[tabindex]) {scroll-margin-block:32px 80px}
+#request select {max-width:100%}
+#request .simple {min-height:44px}
+#request button:disabled {opacity:.65}
+#request #summary-fields {margin:22px 0;overflow-wrap:anywhere}
+#summary-fields dt {font-weight:700;font-size:14px;line-height:1.5}
+#summary-fields dd {margin:5px 0 16px;white-space:pre-wrap;font-size:16px;color:var(--body)}
+#request #send-error {color:#8d2e13}
+#request #copy-status {display:block;font-size:14px}
+#request #email-option {border-top:1px solid var(--line);padding-top:16px;margin:16px 0 0}
+#request #keep-request {margin-top:8px;column-gap:20px}
+#request #send-status:empty {display:none}
+#request #summary-title:focus {outline:none}

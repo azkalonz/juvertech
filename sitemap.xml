@@ -1,2 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://juvertech.com/about/</loc></url><url><loc>https://juvertech.com/contact/</loc></url><url><loc>https://juvertech.com/</loc></url><url><loc>https://juvertech.com/privacy/</loc></url><url><loc>https://juvertech.com/services/custom-apps/</loc></url><url><loc>https://juvertech.com/services/ecommerce/</loc></url><url><loc>https://juvertech.com/services/</loc></url><url><loc>https://juvertech.com/services/integrations/</loc></url><url><loc>https://juvertech.com/services/migration/</loc></url><url><loc>https://juvertech.com/services/web-mobile/</loc></url><url><loc>https://juvertech.com/services/zoho/</loc></url><url><loc>https://juvertech.com/solutions/</loc></url><url><loc>https://juvertech.com/work/</loc></url><url><loc>https://juvertech.com/work/inventory-management/</loc></url><url><loc>https://juvertech.com/work/order-automation/</loc></url><url><loc>https://juvertech.com/work/ur-pim/</loc></url><url><loc>https://juvertech.com/work/zoho-business-automation/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://juvertech.com/</loc></url>
+  <url><loc>https://juvertech.com/services/</loc></url>
+  <url><loc>https://juvertech.com/services/custom-apps/</loc></url>
+  <url><loc>https://juvertech.com/services/integrations/</loc></url>
+  <url><loc>https://juvertech.com/services/automation/</loc></url>
+  <url><loc>https://juvertech.com/services/ecommerce/</loc></url>
+  <url><loc>https://juvertech.com/services/web-mobile/</loc></url>
+  <url><loc>https://juvertech.com/services/zoho/</loc></url>
+  <url><loc>https://juvertech.com/services/zoho/crm/</loc></url>
+  <url><loc>https://juvertech.com/services/migration/</loc></url>
+  <url><loc>https://juvertech.com/services/zoho/inventory/</loc></url>
+  <url><loc>https://juvertech.com/services/zoho/multi-organization/</loc></url>
+  <url><loc>https://juvertech.com/solutions/</loc></url>
+  <url><loc>https://juvertech.com/solutions/lead-tracking/</loc></url>
+  <url><loc>https://juvertech.com/solutions/order-sync/</loc></url>
+  <url><loc>https://juvertech.com/solutions/order-updates/</loc></url>
+  <url><loc>https://juvertech.com/solutions/pim-exports/</loc></url>
+  <url><loc>https://juvertech.com/work/</loc></url>
+  <url><loc>https://juvertech.com/work/product-information-management/</loc></url>
+  <url><loc>https://juvertech.com/work/inventory-management/</loc></url>
+  <url><loc>https://juvertech.com/work/order-automation/</loc></url>
+  <url><loc>https://juvertech.com/work/client-portal/</loc></url>
+  <url><loc>https://juvertech.com/pricing/</loc></url>
+  <url><loc>https://juvertech.com/insights/</loc></url>
+  <url><loc>https://juvertech.com/insights/api-integration-cost/</loc></url>
+  <url><loc>https://juvertech.com/insights/zoho-crm-migration-checklist/</loc></url>
+  <url><loc>https://juvertech.com/insights/what-to-automate-first/</loc></url>
+  <url><loc>https://juvertech.com/about/</loc></url>
+  <url><loc>https://juvertech.com/contact/</loc></url>
+  <url><loc>https://juvertech.com/privacy/</loc></url>
+  <url><loc>https://juvertech.com/services/custom-software/</loc></url>
+</urlset>
