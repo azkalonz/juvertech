@@ -1081,3 +1081,27 @@ body:has(.jt-careers) .chat-toggle span {display:none}
   @keyframes chat-arrive {from {opacity:0;transform:translateY(7px)}}
 }
 @media print { .chat-widget,.buyer header {display:none} }
+
+
+.buyer .logo img {height:auto}
+#analytics-notice {background:var(--mist);border-bottom:1px solid var(--line);font-size:14px}
+#analytics-notice .wrap {display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:10px}
+#analytics-notice p {line-height:1.5;color:var(--ink)}
+#analytics-notice a {color:var(--forest);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#analytics-notice .wrap>div {display:flex;gap:10px;flex-shrink:0}
+#analytics-notice [data-analytics-choice] {border:1px solid #87a79c;border-radius:8px;padding:8px 16px;min-height:40px;color:var(--forest);font-weight:700}
+#analytics-notice [data-analytics-choice]:hover {background:var(--forest);color:white}
+#analytics-settings {font-weight:inherit}
+#analytics-settings:hover {text-decoration:underline;text-underline-offset:3px}
+#analytics-dialog {width:min(435px,92vw);padding:0;border:0;border-radius:16px;color:var(--ink);background:var(--mist);margin:auto}
+#analytics-dialog::backdrop {background:#10242160}
+#analytics-dialog form {display:flex;align-items:center;justify-content:space-between;padding:8px 8px 5px 6%}
+#analytics-dialog form button {width:40px;height:40px;font:400 26px var(--head)}
+#analytics-dialog .wrap {width:88%;display:block;padding:0 0 24px}
+#analytics-dialog p {margin-bottom:20px;font-size:16px}
+@media(max-width:850px){
+  #analytics-notice .wrap {flex-direction:column;align-items:flex-start}
+  #analytics-notice {font-size:13px}
+  #analytics-notice [data-analytics-choice] {padding-inline:12px}
+}
+@media print {#analytics-slot,#analytics-dialog,#analytics-settings {display:none}}

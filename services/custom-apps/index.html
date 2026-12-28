@@ -36,8 +36,157 @@
 
 <link rel="canonical" href="https://juvertech.com/services/custom-apps/"><meta property="og:type" content="website"><meta property="og:url" content="https://juvertech.com/services/custom-apps/"><meta property="og:site_name" content="JuverTech"><meta property="og:image" content="https://juvertech.com/identity/facebook-cover.png"><meta property="og:image:alt" content="JuverTech custom software and Zoho services"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Custom Business Apps and Internal Tools | JuverTech"><meta name="twitter:description" content="Build internal business apps for shared records, approvals and reporting. Give each department control over the information its staff can view and edit."><meta name="twitter:image" content="https://juvertech.com/identity/facebook-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://juvertech.com/#organization","name":"JuverTech IT Solutions","alternateName":"JuverTech","url":"https://juvertech.com/","logo":"https://juvertech.com/identity/facebook-profile.png","email":"hello@juvertech.com","sameAs":["https://www.facebook.com/profile.php?id=61596195347518"]},{"@type":"WebSite","@id":"https://juvertech.com/#website","name":"JuverTech","url":"https://juvertech.com/","inLanguage":"en","publisher":{"@id":"https://juvertech.com/#organization"}},{"@type":"WebPage","@id":"https://juvertech.com/services/custom-apps/#page","url":"https://juvertech.com/services/custom-apps/","name":"Custom Business Apps and Internal Tools | JuverTech","description":"Build internal business apps for shared records, approvals and reporting. Give each department control over the information its staff can view and edit.","inLanguage":"en","isPartOf":{"@id":"https://juvertech.com/#website"},"publisher":{"@id":"https://juvertech.com/#organization"},"mainEntity":{"@id":"https://juvertech.com/services/custom-apps/#service"},"breadcrumb":{"@id":"https://juvertech.com/services/custom-apps/#breadcrumbs"}},{"@type":"Service","@id":"https://juvertech.com/services/custom-apps/#service","name":"Business Applications","description":"Build internal business apps for shared records, approvals and reporting. Give each department control over the information its staff can view and edit.","provider":{"@id":"https://juvertech.com/#organization"},"url":"https://juvertech.com/services/custom-apps/"},{"@type":"BreadcrumbList","@id":"https://juvertech.com/services/custom-apps/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://juvertech.com/"},{"@type":"ListItem","position":2,"name":"All Services","item":"https://juvertech.com/services/"},{"@type":"ListItem","position":3,"name":"Business Applications","item":"https://juvertech.com/services/custom-apps/"}]}]}</script><link rel="preload" href="/assets/500.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin=""><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/site.css"><script defer="" src="/chat.js?v=5"></script><script type="module" src="/site.js"></script></head><body data-promo-open="" class="buyer">
 <a class="skip" href="#main">Skip navigation</a>
-<div id="frame">
-  <header><div class="wrap flex"><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg"></a>
+<div id="analytics-slot" data-nosnippet="">
+  <aside id="analytics-notice" aria-label="Analytics cookies" hidden="">
+    <div class="wrap">
+      <p>May we use Google Analytics cookies to understand visits and inquiries? <a href="/privacy/#policy-storage">Privacy details</a></p>
+      <div>
+        <button type="button" data-analytics-choice="no">Decline</button>
+        <button type="button" data-analytics-choice="yes">Allow analytics</button>
+      </div>
+    </div>
+  </aside>
+</div>
+<dialog id="analytics-dialog" aria-label="Analytics preferences">
+  <form method="dialog"><strong></strong><button type="submit" aria-label="Close preferences">×</button></form>
+</dialog>
+<script>// Basic consent. Nothing is requested from Google before the visitor opts in.
+;(() => {
+  if (location.origin !== 'https://juvertech.com') return
+  const id = 'G-SSM723K14K'
+  const key = 'juvertech:analytics'
+  const lifetime = 180 * 86400
+  const banner = document.querySelector('#analytics-notice')
+  const dialog = document.querySelector('#analytics-dialog')
+  const home = banner.parentNode
+  const disabled = 'ga-disable-' + id
+  let started = false
+  let enabled = false
+  let choiceSet = false
+
+  function readChoice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key))
+      if (saved?.expires > Date.now() && ['yes', 'no'].includes(saved.choice)) return saved.choice
+    } catch {}
+    return null
+  }
+
+  function tag() { window.dataLayer.push(arguments) }
+  const denied = { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' }
+  function start() {
+    if (enabled) return
+    enabled = true
+    window[disabled] = false
+    if (started) {
+      tag('consent','update',{ ...denied, analytics_storage:'granted' })
+      return
+    }
+    started = true
+    window.dataLayer = window.dataLayer || []
+    window.gtag = tag
+    tag('consent','default',{ ...denied, analytics_storage:'denied' })
+    tag('consent','update',{ ...denied, analytics_storage:'granted' })
+
+    // Prefer the published URL. A typed 404 path, query, or fragment can contain private text.
+    const canonical = document.querySelector('link[rel="canonical"]')?.href || location.origin + '/404.html'
+    let referringSite = ''
+    try {
+      const ref = new URL(document.referrer)
+      if (ref.protocol === 'https:' || ref.protocol === 'http:') referringSite = ref.origin + '/'
+    } catch {}
+    const options = {
+      page_location:canonical, page_referrer:referringSite,
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_expires:lifetime, cookie_update:false, cookie_flags:'SameSite=Lax;Secure'
+    }
+    // Keep attribution for tagged campaigns without passing arbitrary URLs, search terms or identifiers.
+    const query = new URLSearchParams(location.search)
+    const source = query.get('utm_source')?.toLowerCase()
+    const medium = query.get('utm_medium')?.toLowerCase()
+    if (['facebook','fb','meta','instagram','ig','linkedin','google','bing','newsletter'].includes(source)) {
+      options.campaign_source = source
+      if (['social','organic','organic_social','paid_social','paid-social','cpc','email','referral'].includes(medium)) {
+        options.campaign_medium = medium
+      }
+      const name = query.get('utm_campaign') || ''
+      if (/^jt[-_][a-z0-9_-]{1,48}$/i.test(name)) options.campaign_name = name
+    }
+    tag('set', options)
+    tag('js', new Date())
+    tag('config', id, options)
+    const script = document.createElement('script')
+    script.async = true
+    script.referrerPolicy = 'no-referrer'
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+    document.head.append(script)
+  }
+  function stop() {
+    enabled = false
+    window[disabled] = true
+    if (started) tag('consent','update',{ ...denied, analytics_storage:'denied' })
+    for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+      for (const domain of ['', '; Domain=juvertech.com']) {
+        document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax' + domain
+      }
+    }
+  }
+  function apply(choice) {
+    choiceSet = !!choice
+    banner.hidden = choiceSet && !dialog.open
+    if (choice === 'yes') start()
+    else if (enabled || choice === 'no') stop()
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const settings = document.querySelector('#analytics-settings')
+    settings.hidden = false
+    settings.addEventListener('click', () => {
+      dialog.querySelector('strong').textContent = enabled ? 'Analytics is on' : 'Analytics is off'
+      dialog.append(banner)
+      banner.hidden = false
+      dialog.showModal()
+    })
+  })
+  dialog.addEventListener('close', () => {
+    banner.hidden = choiceSet
+    home.append(banner)
+  })
+  banner.addEventListener('click', event => {
+    const choice = event.target.closest('[data-analytics-choice]')?.dataset.analyticsChoice
+    if (!choice) return
+    try {
+      localStorage.setItem(key, JSON.stringify({choice, expires:Date.now() + lifetime * 1000}))
+    } catch {} // With storage blocked, remember the choice only on this page.
+    if (dialog.open) dialog.close()
+    apply(choice)
+  })
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === key) apply(readChoice())
+  })
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) apply(readChoice())
+  })
+  apply(readChoice())
+
+  function measure(name, params = {}) {
+    if (enabled) tag('event', name, params)
+  }
+  document.addEventListener('jt:inquiry-sent', () => measure('generate_lead', {method:'contact_form'}))
+  document.addEventListener('click', event => {
+    if (!enabled || event.defaultPrevented) return
+    const a = event.target.closest('a[href]')
+    if (!a) return
+    if (a.closest('#chat-panel')) measure('messenger_click')
+    else if (a.protocol === 'tel:') measure('phone_click')
+    else if (a.protocol === 'mailto:') {
+      measure(location.pathname.startsWith('/careers/') ? 'job_application_click' : 'email_click')
+    } else if (a.origin === location.origin && a.pathname === '/contact/' && location.pathname !== '/contact/') {
+      measure('contact_click')
+    }
+  })
+})()
+</script><div id="frame">
+  <header><div class="wrap flex"><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg" width="600" height="110"></a>
   <nav aria-label="Main" id="nav"><div class="drop jt-drop">
       <button id="services-btn" class="jt-toggle" aria-expanded="false" aria-controls="services-fly" data-current="">Services <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
       <div class="jt-fly jt-wide" id="services-fly" hidden="">
@@ -67,13 +216,13 @@
   <div class="tools"><a class="btn small" data-discuss="" href="/contact/?topic=app">Discuss a project <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><button class="round menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 16h18"></path></svg></button></div></div></header><main id="main" tabindex="-1"><div class="showcase show-software"><section class="agency-intro wrap with-art"><div>
     <p class="agency-label"><a href="/services/" class="simple">Services<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"></path></svg></a></p><h1>Custom business applications</h1><p class="lead">We build internal apps for teams that manage shared records, requests and approvals. Staff can enter information, review changes and report on their work from one place.</p><div class="buttons"><a class="btn " data-discuss="" href="/contact/?topic=app">Get in touch <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="/pricing/#price-app" class="simple service-fee">Custom business app costs<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></div>
     <div class="np-art cut np-price"><img src="/assets/price.webp" alt="" width="480" height="480"></div></section><section class="show-scope"><div class="wrap"><h2>Tools for daily operations</h2><div class="show-list"><article><h3>Forms and shared records</h3><p>We turn your existing fields, formulas and business rules into forms. Required entries, duplicate checks and calculated totals help staff verify information as they enter it.</p></article><article><h3>Work queues by role</h3><p>Each team gets a list of records it can act on, with an owner, due date and status. Managers can review pending work and reassign it from the same list.</p></article><article><h3>Permissions and change history</h3><p>We set separate permissions for viewing, editing, approving and exporting records. A history of changes can show the previous value, who changed it and when.</p></article><article><h3>Reports and exports</h3><p>We design reports around the figures your team uses to make decisions. Staff can filter by period, department or status and download the records behind a total.</p></article></div></div></section><section class="show-faq wrap"><h2>Frequently asked questions</h2>
-    <article><h3>Can we bring our spreadsheet data into the app?</h3><p>Yes. We review the columns, formulas and duplicate entries with your team, then run a trial import. You can compare totals and individual records before deciding when to move the remaining data.</p></article><article><h3>Can staff keep using their company login?</h3><p>Often, yes. We check which sign-in service you use and what your subscription supports. We can then map staff groups to the appropriate access in the app.</p></article><article><h3>Can different departments work on the same record?</h3><p>Yes. We can give each department control over its own fields and make approved information read-only. We also define how the app handles edits made at the same time.</p></article><article><h3>Can we change forms and lists ourselves?</h3><p>We can give designated staff settings for routine changes, including categories, dropdown lists and team assignments. Changes to calculations or approval rules may need additional testing before release.</p></article><article><h3>How do you introduce the app to staff?</h3><p>We involve the people who do the work in reviewing early screens. A small group can use the app first, and we can prepare short instructions for each role before the wider rollout.</p></article></section><section class="np-more wrap"><h2>Related pages</h2><div class="np-links"><a href="/services/custom-software/" class="np-line">Custom Software Development<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="/solutions/pim-exports/" class="np-line">Product Data Management<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="/insights/what-to-automate-first/" class="np-line">What to Automate First<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></section></div><section class="jt-end"><div class="wrap"><div><h2>Plan your project with us.</h2><p>Tell us which tools you use and what your team needs to do. We’ll use a free 15-minute call to agree on a starting point.</p></div><a class="btn " data-discuss="" href="/contact/?topic=app">Request a consultation <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></section></main><footer class="jt-directory"><div class="wrap">
-  <div class="jt-site-index"><div><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg" loading="lazy"></a><p>Custom software and Zoho services for growing businesses.</p></div>
+    <article><h3>Can we bring our spreadsheet data into the app?</h3><p>Yes. We review the columns, formulas and duplicate entries with your team, then run a trial import. You can compare totals and individual records before deciding when to move the remaining data.</p></article><article><h3>Can staff keep using their company login?</h3><p>Often, yes. We check which sign-in service you use and what your subscription supports. We can then map staff groups to the appropriate access in the app.</p></article><article><h3>Can different departments work on the same record?</h3><p>Yes. We can give each department control over its own fields and make approved information read-only. We also define how the app handles edits made at the same time.</p></article><article><h3>Can we change forms and lists ourselves?</h3><p>We can give designated staff settings for routine changes, including categories, dropdown lists and team assignments. Changes to calculations or approval rules may need additional testing before release.</p></article><article><h3>How do you introduce the app to staff?</h3><p>We involve the people who do the work in reviewing early screens. A small group can use the app first, and we can prepare short instructions for each role before the wider rollout.</p></article></section><section class="np-more wrap"><h2>Related pages</h2><div class="np-links"><a href="/services/custom-software/" class="np-line">Custom Software Development<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="/solutions/pim-exports/" class="np-line">Product Data Management<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="/insights/what-to-automate-first/" class="np-line">What to Automate First<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="/work/product-information-management/" class="np-line">Product Catalog App<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></section></div><section class="jt-end"><div class="wrap"><div><h2>Plan your project with us.</h2><p>Tell us which tools you use and what your team needs to do. We’ll use a free 15-minute call to agree on a starting point.</p></div><a class="btn " data-discuss="" href="/contact/?topic=app">Request a consultation <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></section></main><footer class="jt-directory"><div class="wrap">
+  <div class="jt-site-index"><div><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg" width="600" height="110" loading="lazy" decoding="async"></a><p>Custom software and Zoho services for growing businesses.</p></div>
   <div><a href="/services/" class="">All Services</a><a href="/services/custom-software/" class="">Custom Software Development</a><a href="/services/custom-apps/" class="" aria-current="page">Business Applications</a><a href="/services/integrations/" class="">API &amp; System Integration</a><a href="/services/automation/" class="">Workflow Automation</a><a href="/services/ecommerce/" class="">Ecommerce Integration</a><a href="/services/web-mobile/" class="">Web &amp; Mobile App Development</a></div>
   <div><a href="/services/zoho/" class="">Zoho Consulting</a><a href="/services/zoho/crm/" class="">Zoho CRM Implementation</a><a href="/services/migration/" class="">Zoho Data Migration</a><a href="/services/zoho/inventory/" class="">Zoho Inventory Setup</a><a href="/services/zoho/multi-organization/" class="">Zoho for Multiple Companies</a></div>
   <div><a href="/solutions/" class="">All Solutions</a><a href="/solutions/lead-tracking/" class="">Lead Tracking</a><a href="/solutions/order-sync/" class="">Order Synchronization</a><a href="/solutions/order-updates/" class="">Order Tracking &amp; Notifications</a><a href="/solutions/pim-exports/" class="">Product Data Management</a></div>
   <div><a href="/work/" class="">Case Studies</a><a href="/work/order-automation/" class="">Shopify Shipping Quotes</a><a href="/work/product-information-management/" class="">Product Catalog App</a><a href="/work/inventory-management/" class="">Shopify Inventory Sync</a><a href="/work/client-portal/" class="">Client Portal Redesign</a></div></div>
-  <div class="jt-footbase"><span>JuverTech IT Solutions</span><a href="/pricing/" class="">Pricing</a><a href="/insights/" class="">Guides</a><a href="/about/" class="">About Us</a><a href="/careers/" class="">Careers</a><a href="/contact/" class="">Contact Us</a><a href="/privacy/" class="">Privacy Policy</a></div>
+  <div class="jt-footbase"><span>JuverTech IT Solutions</span><a href="/pricing/" class="">Pricing</a><a href="/insights/" class="">Guides</a><a href="/about/" class="">About Us</a><a href="/careers/" class="">Careers</a><a href="/contact/" class="">Contact Us</a><a href="/privacy/" class="">Privacy Policy</a><button id="analytics-settings" type="button" aria-haspopup="dialog" hidden="">Cookie settings</button></div>
   </div></footer></div>
 
 

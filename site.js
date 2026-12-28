@@ -74,19 +74,25 @@ function jtMechanism(){
   const press=qs('.key-action',root), pic=qs('.key-frame img',root), lead=qs('.jt-promise'), flow=qs('.jt-process')
   const events=all('[data-event]',root), message=qs('#key-outcome')
   const trigger=qs('[data-play-key]'), invitation=qs('.key-invite span')
-  let run=false,frame=0,timers=[],raf,loaded=false
+  let run=false,frame=0,timers=[],raf
   const frames=[pic.cloneNode()]
-  function preload(){
-    if(loaded||!root.isConnected)return
-    loaded=true
-    for(let i of jtStill.matches ? [24] : [24,...Array.from({length:23},(_,k)=>k+1)]){
+  function preload(count=23){
+    if(!root.isConnected)return
+    if(jtStill.matches||navigator.connection?.saveData)count=0
+    for(const i of [24,...Array.from({length:count},(_,k)=>k+1)]){
+      if(frames[i])continue
       const image=new Image()
       image.src='assets/press-'+pad(i)+'.webp'
       frames[i]=image
       image.decode?.().catch(()=>{})
     }
   }
-  if(!jtStill.matches&&!navigator.connection?.saveData)timers.push(setTimeout(preload,320))
+  // Warm the opening frames and final view on intent. A tap or click loads the rest.
+  const warm=()=>{
+    if(!jtStill.matches&&!navigator.connection?.saveData)preload(2)
+  }
+  press.addEventListener('mouseenter',warm,{once:true})
+  press.addEventListener('focus',warm,{once:true})
   function clear(){
     timers.forEach(clearTimeout);timers=[]
     cancelAnimationFrame(raf)

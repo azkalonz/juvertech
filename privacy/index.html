@@ -36,8 +36,157 @@
 
 <link rel="canonical" href="https://juvertech.com/privacy/"><meta property="og:type" content="website"><meta property="og:url" content="https://juvertech.com/privacy/"><meta property="og:site_name" content="JuverTech"><meta property="og:image" content="https://juvertech.com/identity/facebook-cover.png"><meta property="og:image:alt" content="JuverTech custom software and Zoho services"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy Policy &amp; Customer Data | JuverTech"><meta name="twitter:description" content="Read how JuverTech handles project inquiries, customer records and privacy requests. Find information on service providers, storage and retention."><meta name="twitter:image" content="https://juvertech.com/identity/facebook-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://juvertech.com/#organization","name":"JuverTech IT Solutions","alternateName":"JuverTech","url":"https://juvertech.com/","logo":"https://juvertech.com/identity/facebook-profile.png","email":"hello@juvertech.com","sameAs":["https://www.facebook.com/profile.php?id=61596195347518"]},{"@type":"WebSite","@id":"https://juvertech.com/#website","name":"JuverTech","url":"https://juvertech.com/","inLanguage":"en","publisher":{"@id":"https://juvertech.com/#organization"}},{"@type":"WebPage","@id":"https://juvertech.com/privacy/#page","url":"https://juvertech.com/privacy/","name":"Privacy Policy & Customer Data | JuverTech","description":"Read how JuverTech handles project inquiries, customer records and privacy requests. Find information on service providers, storage and retention.","inLanguage":"en","isPartOf":{"@id":"https://juvertech.com/#website"},"publisher":{"@id":"https://juvertech.com/#organization"},"breadcrumb":{"@id":"https://juvertech.com/privacy/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://juvertech.com/privacy/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://juvertech.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://juvertech.com/privacy/"}]}]}</script><link rel="preload" href="/assets/500.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin=""><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/site.css"><script defer="" src="/chat.js?v=5"></script><script type="module" src="/site.js"></script></head><body data-promo-open="" class="buyer">
 <a class="skip" href="#main">Skip navigation</a>
-<div id="frame">
-  <header><div class="wrap flex"><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg"></a>
+<div id="analytics-slot" data-nosnippet="">
+  <aside id="analytics-notice" aria-label="Analytics cookies" hidden="">
+    <div class="wrap">
+      <p>May we use Google Analytics cookies to understand visits and inquiries? <a href="/privacy/#policy-storage">Privacy details</a></p>
+      <div>
+        <button type="button" data-analytics-choice="no">Decline</button>
+        <button type="button" data-analytics-choice="yes">Allow analytics</button>
+      </div>
+    </div>
+  </aside>
+</div>
+<dialog id="analytics-dialog" aria-label="Analytics preferences">
+  <form method="dialog"><strong></strong><button type="submit" aria-label="Close preferences">×</button></form>
+</dialog>
+<script>// Basic consent. Nothing is requested from Google before the visitor opts in.
+;(() => {
+  if (location.origin !== 'https://juvertech.com') return
+  const id = 'G-SSM723K14K'
+  const key = 'juvertech:analytics'
+  const lifetime = 180 * 86400
+  const banner = document.querySelector('#analytics-notice')
+  const dialog = document.querySelector('#analytics-dialog')
+  const home = banner.parentNode
+  const disabled = 'ga-disable-' + id
+  let started = false
+  let enabled = false
+  let choiceSet = false
+
+  function readChoice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key))
+      if (saved?.expires > Date.now() && ['yes', 'no'].includes(saved.choice)) return saved.choice
+    } catch {}
+    return null
+  }
+
+  function tag() { window.dataLayer.push(arguments) }
+  const denied = { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' }
+  function start() {
+    if (enabled) return
+    enabled = true
+    window[disabled] = false
+    if (started) {
+      tag('consent','update',{ ...denied, analytics_storage:'granted' })
+      return
+    }
+    started = true
+    window.dataLayer = window.dataLayer || []
+    window.gtag = tag
+    tag('consent','default',{ ...denied, analytics_storage:'denied' })
+    tag('consent','update',{ ...denied, analytics_storage:'granted' })
+
+    // Prefer the published URL. A typed 404 path, query, or fragment can contain private text.
+    const canonical = document.querySelector('link[rel="canonical"]')?.href || location.origin + '/404.html'
+    let referringSite = ''
+    try {
+      const ref = new URL(document.referrer)
+      if (ref.protocol === 'https:' || ref.protocol === 'http:') referringSite = ref.origin + '/'
+    } catch {}
+    const options = {
+      page_location:canonical, page_referrer:referringSite,
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_expires:lifetime, cookie_update:false, cookie_flags:'SameSite=Lax;Secure'
+    }
+    // Keep attribution for tagged campaigns without passing arbitrary URLs, search terms or identifiers.
+    const query = new URLSearchParams(location.search)
+    const source = query.get('utm_source')?.toLowerCase()
+    const medium = query.get('utm_medium')?.toLowerCase()
+    if (['facebook','fb','meta','instagram','ig','linkedin','google','bing','newsletter'].includes(source)) {
+      options.campaign_source = source
+      if (['social','organic','organic_social','paid_social','paid-social','cpc','email','referral'].includes(medium)) {
+        options.campaign_medium = medium
+      }
+      const name = query.get('utm_campaign') || ''
+      if (/^jt[-_][a-z0-9_-]{1,48}$/i.test(name)) options.campaign_name = name
+    }
+    tag('set', options)
+    tag('js', new Date())
+    tag('config', id, options)
+    const script = document.createElement('script')
+    script.async = true
+    script.referrerPolicy = 'no-referrer'
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+    document.head.append(script)
+  }
+  function stop() {
+    enabled = false
+    window[disabled] = true
+    if (started) tag('consent','update',{ ...denied, analytics_storage:'denied' })
+    for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+      for (const domain of ['', '; Domain=juvertech.com']) {
+        document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax' + domain
+      }
+    }
+  }
+  function apply(choice) {
+    choiceSet = !!choice
+    banner.hidden = choiceSet && !dialog.open
+    if (choice === 'yes') start()
+    else if (enabled || choice === 'no') stop()
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const settings = document.querySelector('#analytics-settings')
+    settings.hidden = false
+    settings.addEventListener('click', () => {
+      dialog.querySelector('strong').textContent = enabled ? 'Analytics is on' : 'Analytics is off'
+      dialog.append(banner)
+      banner.hidden = false
+      dialog.showModal()
+    })
+  })
+  dialog.addEventListener('close', () => {
+    banner.hidden = choiceSet
+    home.append(banner)
+  })
+  banner.addEventListener('click', event => {
+    const choice = event.target.closest('[data-analytics-choice]')?.dataset.analyticsChoice
+    if (!choice) return
+    try {
+      localStorage.setItem(key, JSON.stringify({choice, expires:Date.now() + lifetime * 1000}))
+    } catch {} // With storage blocked, remember the choice only on this page.
+    if (dialog.open) dialog.close()
+    apply(choice)
+  })
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === key) apply(readChoice())
+  })
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) apply(readChoice())
+  })
+  apply(readChoice())
+
+  function measure(name, params = {}) {
+    if (enabled) tag('event', name, params)
+  }
+  document.addEventListener('jt:inquiry-sent', () => measure('generate_lead', {method:'contact_form'}))
+  document.addEventListener('click', event => {
+    if (!enabled || event.defaultPrevented) return
+    const a = event.target.closest('a[href]')
+    if (!a) return
+    if (a.closest('#chat-panel')) measure('messenger_click')
+    else if (a.protocol === 'tel:') measure('phone_click')
+    else if (a.protocol === 'mailto:') {
+      measure(location.pathname.startsWith('/careers/') ? 'job_application_click' : 'email_click')
+    } else if (a.origin === location.origin && a.pathname === '/contact/' && location.pathname !== '/contact/') {
+      measure('contact_click')
+    }
+  })
+})()
+</script><div id="frame">
+  <header><div class="wrap flex"><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg" width="600" height="110"></a>
   <nav aria-label="Main" id="nav"><div class="drop jt-drop">
       <button id="services-btn" class="jt-toggle" aria-expanded="false" aria-controls="services-fly">Services <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
       <div class="jt-fly jt-wide" id="services-fly" hidden="">
@@ -91,7 +240,7 @@
     <p>If you bought something from a business that uses software we support, see our <a href="#policy-customer-data">customer data policy</a> for help with your records.</p>
 
     <h2 id="policy-collection"><span id="policy-preview"></span><span id="collection">Information we collect</span></h2>
-    <p><strong>When you visit.</strong> Your browser sends our host your IP address, browser information and the pages or files requested. The website uses locally hosted fonts and has no third-party analytics or advertising cookies.</p>
+    <p><strong>When you visit.</strong> Your browser sends our host your IP address, browser information and the pages or files requested. We host our fonts locally. If you allow analytics, we use Google Analytics to see which pages people visit, which sites and campaigns bring visitors here, and whether people scroll, use contact links or send an inquiry. We count application email clicks separately. We don’t send your form answers, email address or application materials to Analytics.</p>
     <p><strong>When you contact us.</strong> For a project inquiry or a private demo, we ask you to choose a topic, list the apps or platforms you use, describe the task and the result you want, and give a work email for our reply. You can choose “Help me choose” if you’re unsure where to start.</p>
     <p>On our <a data-return-brief="" href="/contact/">inquiry form</a>, choose <strong>Review request</strong> to check your entries in this tab. When you choose <strong>Send request</strong>, the form sends your entries, the suggested discussion points and the submission time through EmailJS to our inbox. We use these details to understand the work and reply. You can also call or email us instead. Please leave out customer records, passwords and payment details.</p>
     <p>Calls, messages and emails may include your contact details, profile name and correspondence. If your employer or a colleague introduces us, they may give us your name, role and business contact details. During a project we may also receive instructions, support requests, billing details and payment records.</p>
@@ -107,7 +256,8 @@
       <li><strong>Contracts.</strong> We use details necessary to prepare a quote or take other steps you request before entering a contract with you, and to deliver and bill for services under that contract.</li>
       <li><strong>Legitimate interests.</strong> We use business contact details to answer general inquiries and coordinate work with your organization. We also have an interest in keeping the website secure, preventing abuse, troubleshooting problems and resolving disputes. We must weigh these interests against your rights.</li>
       <li><strong>Legal obligations.</strong> We keep records and respond to lawful requests when required by law. We rely on this GDPR basis only for duties under applicable EU or member state law.</li>
-    </ul>
+    
+    <li><strong>Consent.</strong> Analytics is optional. Declining has no effect on your access to the site, inquiry form or job listings. You can change your choice using <strong>Cookie settings</strong> in the footer.</li></ul>
     <p>We do not sell personal information, add inquiries to marketing lists or use your information for automated decisions that have legal or similarly significant effects. We will explain any new purpose before using your data for it.</p>
 
     <h2 id="policy-customer-data"><span id="customer-data">Customer data policy</span></h2>
@@ -129,6 +279,7 @@
       <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> hosts the website and logs visitors’ IP addresses for security.</li>
       <li><a href="https://www.emailjs.com/legal/privacy-policy/">EmailJS</a> routes form submissions through our connected <a href="https://policies.google.com/privacy">Google email service</a>. Our inbox receives the inquiry. EmailJS may retain request details and delivery metadata.</li>
     
+    <li>If you opt in, <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> processes website activity, cookie identifiers, device information and approximate location to prepare reports for us. We disable advertising personalization and Google signals.</li>
     <li>The chat panel runs on this site. Opening it does not load Meta scripts or tracking pixels. Following a Messenger or Facebook link takes you to Meta’s service, where <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a> applies.</li></ul>
     <p>We may share relevant records with professional advisers or authorities where necessary for legal obligations or claims. Project data may also pass through systems the client selects or authorizes.</p>
     <p>Our team handles information in the Philippines. EmailJS uses servers in the United States. Other providers may process data outside the European Economic Area (EEA).</p>
@@ -137,6 +288,7 @@
 
     <h2 id="policy-storage"><span id="storage">Browser storage and your choices</span></h2>
     <p>The inquiry form keeps your entries in this tab while you work. Choose <strong>Clear draft</strong> to remove them from the form. We don’t save your answers in browser storage or put them in the address of the page.</p>
+    <p>We remember your analytics choice in this browser for 180 days. If you agree, Google Analytics uses first-party cookies for up to 180 days to distinguish visits. Use <strong>Cookie settings</strong> in the footer and choose <strong>Decline</strong> to stop measurement and remove these cookies from this browser. This doesn’t erase previous reports.</p>
     <p>Closing the Messenger panel with × saves a preference in your browser so the panel stays closed on future visits. You can still open it with the chat button. Clearing this site’s data resets the preference.</p>
     <p>Your browser may keep a history of pages and selected topics or offer to fill in saved details. A copied request stays on your device’s clipboard according to your settings. Files you download and copies you save elsewhere are under your control.</p>
 
@@ -158,12 +310,12 @@
     <p>We will update the date above when we change this notice and provide any further notice or request any permission the law requires.</p>
   </article>
 </div></main><footer class="jt-directory"><div class="wrap">
-  <div class="jt-site-index"><div><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg" loading="lazy"></a><p>Custom software and Zoho services for growing businesses.</p></div>
+  <div class="jt-site-index"><div><a href="/" class="logo" aria-label="JuverTech home"><img alt="JuverTech" src="/assets/jt.svg" width="600" height="110" loading="lazy" decoding="async"></a><p>Custom software and Zoho services for growing businesses.</p></div>
   <div><a href="/services/" class="">All Services</a><a href="/services/custom-software/" class="">Custom Software Development</a><a href="/services/custom-apps/" class="">Business Applications</a><a href="/services/integrations/" class="">API &amp; System Integration</a><a href="/services/automation/" class="">Workflow Automation</a><a href="/services/ecommerce/" class="">Ecommerce Integration</a><a href="/services/web-mobile/" class="">Web &amp; Mobile App Development</a></div>
   <div><a href="/services/zoho/" class="">Zoho Consulting</a><a href="/services/zoho/crm/" class="">Zoho CRM Implementation</a><a href="/services/migration/" class="">Zoho Data Migration</a><a href="/services/zoho/inventory/" class="">Zoho Inventory Setup</a><a href="/services/zoho/multi-organization/" class="">Zoho for Multiple Companies</a></div>
   <div><a href="/solutions/" class="">All Solutions</a><a href="/solutions/lead-tracking/" class="">Lead Tracking</a><a href="/solutions/order-sync/" class="">Order Synchronization</a><a href="/solutions/order-updates/" class="">Order Tracking &amp; Notifications</a><a href="/solutions/pim-exports/" class="">Product Data Management</a></div>
   <div><a href="/work/" class="">Case Studies</a><a href="/work/order-automation/" class="">Shopify Shipping Quotes</a><a href="/work/product-information-management/" class="">Product Catalog App</a><a href="/work/inventory-management/" class="">Shopify Inventory Sync</a><a href="/work/client-portal/" class="">Client Portal Redesign</a></div></div>
-  <div class="jt-footbase"><span>JuverTech IT Solutions</span><a href="/pricing/" class="">Pricing</a><a href="/insights/" class="">Guides</a><a href="/about/" class="">About Us</a><a href="/careers/" class="">Careers</a><a href="/contact/" class="">Contact Us</a><a href="/privacy/" class="" aria-current="page">Privacy Policy</a></div>
+  <div class="jt-footbase"><span>JuverTech IT Solutions</span><a href="/pricing/" class="">Pricing</a><a href="/insights/" class="">Guides</a><a href="/about/" class="">About Us</a><a href="/careers/" class="">Careers</a><a href="/contact/" class="">Contact Us</a><a href="/privacy/" class="" aria-current="page">Privacy Policy</a><button id="analytics-settings" type="button" aria-haspopup="dialog" hidden="">Cookie settings</button></div>
   </div></footer></div>
 
 

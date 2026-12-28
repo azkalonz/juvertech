@@ -152,6 +152,7 @@ send.addEventListener('click', async () => {
   const timer = setTimeout(() => controller.abort(), 20000)
   try {
     await sendProjectInquiry(request, {signal: controller.signal})
+    document.dispatchEvent(new Event('jt:inquiry-sent'))
     lastSent = Date.now()
     request = null
     notes.clear()
